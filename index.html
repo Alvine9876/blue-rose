@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday, Maya!</title>
+  <title>Happy Birthday, Namukuru!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.google.com/" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -57,7 +57,7 @@
       display: block;
     }
 
-    /* Subtle dark vignette so text & cards stay legible without hiding the flames */
+    /* Subtle dark vignette */
     .bg-scrim {
       position: fixed;
       inset: 0;
@@ -447,23 +447,113 @@
         transition: none;
       }
     }
+
+    /* Full-screen media viewer */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.94);
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: fadeUp 0.3s ease;
+    }
+
+    .lightbox-content {
+      max-width: 95%;
+      max-height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox-content img,
+    .lightbox-content video {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 14px;
+      object-fit: contain;
+      box-shadow: 0 0 35px rgba(56, 152, 255, 0.3);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 42px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 10000;
+    }
+
+    .lightbox-close:hover {
+      color: #7cc0ff;
+    }
+
+    .media-card {
+      cursor: pointer;
+    }
+
+    .media-card video {
+      cursor: pointer;
+    }
+
+    .lightbox-content {
+      width: 100%;
+    }
+
+    .lightbox-content img,
+    .lightbox-content video {
+      display: block;
+      width: auto;
+      height: auto;
+    }
+
+    @media (max-width: 600px) {
+      .lightbox {
+        padding: 14px;
+      }
+
+      .lightbox-close {
+        top: 10px;
+        right: 16px;
+        font-size: 38px;
+      }
+
+      .lightbox-content img,
+      .lightbox-content video {
+        max-width: 100%;
+        max-height: 78vh;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <!-- Background video: replace blue-rose.mp4 with your video filename -->
+  <!-- Background video -->
   <div class="bg-video-wrap" aria-hidden="true">
     <video class="bg-video" autoplay loop muted playsinline preload="auto">
       <source src="blue-rose.mp4" type="video/mp4" />
     </video>
   </div>
-  <div class="bg-scrim" aria-hidden="true"></div>
 
+  <div class="bg-scrim" aria-hidden="true"></div>
   <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
 
   <div class="wrapper">
     <main class="hero-card">
       <div class="tag">Blue Flame &bull; Birthday Tribute</div>
-      <h1>Happy Birthday, <span>Maya!</span></h1>
+
+      <h1>Happy Birthday, <span>ANNE!</span></h1>
+
       <p class="lead">
         Wishing you a year filled with bold moves, unforgettable nights, deep rest, and everything
         you have been working toward. Tap a button below to explore memories, open a hidden note,
@@ -471,12 +561,16 @@
       </p>
 
       <div class="actions">
-        <button class="btn btn-primary" id="memoriesBtn" type="button" aria-expanded="false" aria-controls="memoriesPanel">
+        <button class="btn btn-primary" id="memoriesBtn" type="button"
+                aria-expanded="false" aria-controls="memoriesPanel">
           Memories Grid
         </button>
-        <button class="btn btn-secondary" id="noteBtn" type="button" aria-expanded="false" aria-controls="secretBox">
+
+        <button class="btn btn-secondary" id="noteBtn" type="button"
+                aria-expanded="false" aria-controls="secretBox">
           Birthday Note
         </button>
+
         <button class="btn btn-secondary" id="confettiBtn" type="button">
           Celebrate
         </button>
@@ -490,62 +584,77 @@
         </p>
       </div>
 
-      <section class="cards-grid" aria-label="Highlights">
+      <section class="cards-grid" aria-label="Birthday Wishes">
         <article class="styled-card">
-          <div class="card-kicker">Highlight 01</div>
-          <h2 class="card-title">Favorite Moment</h2>
-          <p class="card-copy">Late-night road trips with the windows cracked and the best playlist on repeat.</p>
+          <div class="card-kicker">Wish 01</div>
+          <h2 class="card-title">Pure Joy</h2>
+          <p class="card-copy">
+            Mornings that start slow, coffee that stays hot, and reasons to smile every single day.
+          </p>
         </article>
+
         <article class="styled-card">
-          <div class="card-kicker">Highlight 02</div>
+          <div class="card-kicker">Wish 02</div>
           <h2 class="card-title">This Year's Vibe</h2>
-          <p class="card-copy">Big wins, calm mornings, zero burnout, and trips worth framing.</p>
+          <p class="card-copy">
+            Big wins, calm energy, zero burnout, and adventures worth framing.
+          </p>
         </article>
+
         <article class="styled-card">
-          <div class="card-kicker">Highlight 03</div>
-          <h2 class="card-title">Celebration</h2>
-          <p class="card-copy">Good food, loud laughs, and a gallery full of moments we will replay for years.</p>
+          <div class="card-kicker">Wish 03</div>
+          <h2 class="card-title">Today's Agenda</h2>
+          <p class="card-copy">
+            Good food, your favorite songs on repeat, and a day entirely about celebrating you.
+          </p>
         </article>
       </section>
 
       <div class="footer-bar">
         <span>Made with celebration</span>
-        <span class="signature">— Sam</span>
       </div>
     </main>
 
-    <section class="memories-panel" id="memoriesPanel" aria-label="Memories Photo and Video Grid">
+    <section class="memories-panel" id="memoriesPanel"
+             aria-label="Memories Photo and Video Grid">
+
       <div class="memories-header">
         <h2>Memories Grid</h2>
         <p>Replace the sample file names below with your own photos and videos.</p>
       </div>
 
       <div class="media-grid">
+
         <article class="media-card">
           <div class="media-frame">
             <span class="media-badge">Photo</span>
-            <img src="some/blue_rose3.jpg" alt="Sunset walk together" onerror="showFallback(this, 'Add photo-1.jpg')" />
+            <img src="some/blue_rose3.jpg"
+                 alt="Sunset walk together"
+                 onerror="showFallback(this, 'Add photo-1.jpg')" />
           </div>
           <div class="media-caption">
             Weird Photo !!
           </div>
         </article>
 
-
         <article class="media-card">
           <div class="media-frame">
             <span class="media-badge">Video</span>
-            <video src="some/blue_rose4.mp4" controls preload="metadata" onerror="showVideoFallback(this, 'Add video-1.mp4')"></video>
+            <video src="some/blue_rose4.mp4"
+                   controls preload="metadata"
+                   onerror="showVideoFallback(this, 'Add video-1.mp4')"></video>
           </div>
           <div class="media-caption">
             Catty !!
           </div>
         </article>
 
-                <article class="media-card">
+        <article class="media-card">
           <div class="media-frame">
             <span class="media-badge">Video</span>
-            <video src="some/blue_rose1.mp4" controls preload="metadata" onerror="showVideoFallback(this, 'Add video-1.mp4')"></video>
+            <video src="some/blue_rose1.mp4"
+                   controls preload="metadata"
+                   onerror="showVideoFallback(this, 'Add video-1.mp4')"></video>
           </div>
           <div class="media-caption">
             Next Chapter !!
@@ -555,70 +664,259 @@
         <article class="media-card">
           <div class="media-frame">
             <span class="media-badge">Video</span>
-            <video src="some/blue_rose5.mp4#t=1" controls preload="metadata" onerror="showVideoFallback(this, 'Add some/blue_rose1.mp4')"></video>
+            <video src="some/blue_rose5.mp4#t=1"
+                   controls preload="metadata"
+                   onerror="showVideoFallback(this, 'Add some/blue_rose1.mp4')"></video>
           </div>
           <div class="media-caption">
             Teary !!
           </div>
         </article>
+
       </div>
     </section>
   </div>
 
+  <!-- Full-screen Media Viewer: keep this OUTSIDE the script -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button"
+            aria-label="Close media viewer">&times;</button>
+    <div class="lightbox-content" id="lightboxContent"></div>
+  </div>
+
   <script>
-    const memoriesBtn = document.getElementById("memoriesBtn");
-    const memoriesPanel = document.getElementById("memoriesPanel");
-    const noteBtn = document.getElementById("noteBtn");
-    const secretBox = document.getElementById("secretBox");
-    const confettiBtn = document.getElementById("confettiBtn");
-    const confettiLayer = document.getElementById("confettiLayer");
+    document.addEventListener("DOMContentLoaded", () => {
 
-    memoriesBtn.addEventListener("click", () => {
-      const isOpen = memoriesPanel.classList.toggle("open");
-      memoriesBtn.setAttribute("aria-expanded", String(isOpen));
-      if (isOpen) {
-        memoriesPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      // Main page controls
+      const memoriesBtn = document.getElementById("memoriesBtn");
+      const memoriesPanel = document.getElementById("memoriesPanel");
+      const noteBtn = document.getElementById("noteBtn");
+      const secretBox = document.getElementById("secretBox");
+      const confettiBtn = document.getElementById("confettiBtn");
+      const confettiLayer = document.getElementById("confettiLayer");
+
+      // Media viewer controls
+      const lightbox = document.getElementById("lightbox");
+      const lightboxContent = document.getElementById("lightboxContent");
+      const lightboxClose = document.getElementById("lightboxClose");
+
+      // Memories button
+      if (memoriesBtn && memoriesPanel) {
+        memoriesBtn.addEventListener("click", () => {
+          const isOpen = memoriesPanel.classList.toggle("open");
+
+          memoriesBtn.setAttribute("aria-expanded", String(isOpen));
+
+          if (isOpen) {
+            memoriesPanel.scrollIntoView({
+              behavior: "smooth",
+              block: "nearest"
+            });
+          }
+        });
       }
-    });
 
-    noteBtn.addEventListener("click", () => {
-      const isOpen = secretBox.classList.toggle("open");
-      noteBtn.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    function launchConfetti(count = 42) {
-      const colors = ["#3898ff", "#7cc0ff", "#ffd180", "#4ea8de", "#ffffff"];
-      for (let i = 0; i < count; i++) {
-        const piece = document.createElement("span");
-        piece.className = "confetti-piece";
-        piece.style.left = Math.random() * 100 + "%";
-        piece.style.background = colors[i % colors.length];
-        piece.style.animationDuration = (2.4 + Math.random() * 2.2).toFixed(2) + "s";
-        piece.style.animationDelay = (Math.random() * 0.45).toFixed(2) + "s";
-        piece.style.width = (7 + Math.random() * 7).toFixed(0) + "px";
-        piece.style.height = (10 + Math.random() * 10).toFixed(0) + "px";
-        confettiLayer.appendChild(piece);
-        piece.addEventListener("animationend", () => piece.remove());
+      // Birthday note button
+      if (noteBtn && secretBox) {
+        noteBtn.addEventListener("click", () => {
+          const isOpen = secretBox.classList.toggle("open");
+          noteBtn.setAttribute("aria-expanded", String(isOpen));
+        });
       }
-    }
 
-    confettiBtn.addEventListener("click", () => launchConfetti(48));
+      // Confetti function
+      function launchConfetti(count = 42) {
+        if (!confettiLayer) return;
 
-    function showFallback(imgEl, label) {
-      const box = document.createElement("div");
-      box.className = "media-placeholder";
-      box.innerHTML = `<strong>${label}</strong><span>Place file in folder to display</span>`;
-      imgEl.replaceWith(box);
-    }
+        const colors = [
+          "#3898ff",
+          "#7cc0ff",
+          "#ffd180",
+          "#4ea8de",
+          "#ffffff"
+        ];
 
-    function showVideoFallback(videoEl, label) {
-      const box = document.createElement("div");
-      box.className = "media-placeholder";
-      box.innerHTML = `<strong>${label}</strong><span>Place .mp4 file in folder to play</span>`;
-      videoEl.replaceWith(box);
-    }
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement("span");
 
-    window.addEventListener("DOMContentLoaded", () => launchConfetti(22));
+          piece.className = "confetti-piece";
+          piece.style.left = (Math.random() * 100) + "%";
+          piece.style.background = colors[i % colors.length];
+
+          piece.style.animationDuration =
+            (2.4 + Math.random() * 2.2).toFixed(2) + "s";
+
+          piece.style.animationDelay =
+            (Math.random() * 0.45).toFixed(2) + "s";
+
+          piece.style.width =
+            (7 + Math.random() * 7).toFixed(0) + "px";
+
+          piece.style.height =
+            (10 + Math.random() * 10).toFixed(0) + "px";
+
+          confettiLayer.appendChild(piece);
+
+          piece.addEventListener("animationend", () => {
+            piece.remove();
+          }, { once: true });
+        }
+      }
+
+      // Celebrate button
+      if (confettiBtn) {
+        confettiBtn.addEventListener("click", () => {
+          launchConfetti(48);
+        });
+      }
+
+      // Show a helpful placeholder if a photo cannot be loaded.
+      window.showFallback = function (imgEl, label) {
+        const box = document.createElement("div");
+        box.className = "media-placeholder";
+
+        const heading = document.createElement("strong");
+        heading.textContent = label;
+
+        const message = document.createElement("span");
+        message.textContent =
+          "Place the image file in the correct folder to display it.";
+
+        box.append(heading, message);
+        imgEl.replaceWith(box);
+      };
+
+      // Show a helpful placeholder if a video cannot be loaded.
+      window.showVideoFallback = function (videoEl, label) {
+        const box = document.createElement("div");
+        box.className = "media-placeholder";
+
+        const heading = document.createElement("strong");
+        heading.textContent = label;
+
+        const message = document.createElement("span");
+        message.textContent =
+          "Place the .mp4 file in the correct folder to play it.";
+
+        box.append(heading, message);
+        videoEl.replaceWith(box);
+      };
+
+      // Open a photo or video in the full-screen viewer.
+      const mediaGrid = document.querySelector(".media-grid");
+
+      if (mediaGrid && lightbox && lightboxContent) {
+        mediaGrid.addEventListener("click", (event) => {
+          const card = event.target.closest(".media-card");
+
+          if (!card || !mediaGrid.contains(card)) return;
+
+          const media = card.querySelector(
+            ".media-frame img, .media-frame video"
+          );
+
+          if (!media) return;
+
+          // Do not open a missing/broken media item.
+          if (
+            media.tagName === "IMG" &&
+            !media.currentSrc &&
+            !media.getAttribute("src")
+          ) {
+            return;
+          }
+
+          const viewerMedia = media.cloneNode(true);
+
+          viewerMedia.removeAttribute("onerror");
+          viewerMedia.removeAttribute("autoplay");
+          viewerMedia.removeAttribute("muted");
+
+          lightboxContent.replaceChildren(viewerMedia);
+
+          lightbox.classList.add("open");
+          lightbox.setAttribute("aria-hidden", "false");
+
+          document.body.style.overflow = "hidden";
+
+          if (viewerMedia.tagName === "VIDEO") {
+            viewerMedia.controls = true;
+            viewerMedia.autoplay = true;
+            viewerMedia.playsInline = true;
+            viewerMedia.muted = false;
+            viewerMedia.preload = "auto";
+
+            // Start from the beginning once the video is ready.
+            viewerMedia.addEventListener("loadedmetadata", () => {
+              try {
+                viewerMedia.currentTime = 0;
+              } catch (error) {
+                // Some media streams do not allow seeking immediately.
+              }
+
+              viewerMedia.play().catch(() => {
+                // If autoplay with sound is blocked, use the Play control.
+              });
+            }, { once: true });
+
+            // Also attempt playback immediately.
+            viewerMedia.play().catch(() => {});
+          }
+        });
+      }
+
+      // Close the viewer and stop any video playing inside it.
+      function closeLightbox() {
+        if (!lightbox || !lightboxContent) return;
+
+        const video = lightboxContent.querySelector("video");
+
+        if (video) {
+          video.pause();
+
+          try {
+            video.currentTime = 0;
+          } catch (error) {
+            // Ignore streams that cannot be reset.
+          }
+        }
+
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+
+        lightboxContent.replaceChildren();
+
+        document.body.style.overflow = "";
+      }
+
+      // Close button
+      if (lightboxClose) {
+        lightboxClose.addEventListener("click", closeLightbox);
+      }
+
+      // Close when the dark background is clicked.
+      if (lightbox) {
+        lightbox.addEventListener("click", (event) => {
+          if (event.target === lightbox) {
+            closeLightbox();
+          }
+        });
+      }
+
+      // Close with Escape.
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.key === "Escape" &&
+          lightbox?.classList.contains("open")
+        ) {
+          closeLightbox();
+        }
+      });
+
+      // Initial confetti burst when the page loads.
+      launchConfetti(22);
+
+    });
   </script>
 </body>
 </html>
